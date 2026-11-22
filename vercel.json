@@ -1,8 +1,84 @@
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
     {
-      "source": "/(.*)",
-      "destination": "/"
+      "source": "/api",
+      "destination": "https://playon-auth.runasp.net/api"
+    },
+    {
+      "source": "/api/:path*",
+      "destination": "https://playon-auth.runasp.net/api/:path*"
+    },
+    {
+      "source": "/user_profile",
+      "destination": "https://playon-auth.runasp.net/user_profile"
+    },
+    {
+      "source": "/user_profile/:path*",
+      "destination": "https://playon-auth.runasp.net/user_profile/:path*"
+    },
+    {
+      "source": "/login",
+      "destination": "https://playon-auth.runasp.net/login"
+    },
+    {
+      "source": "/logout",
+      "destination": "https://playon-auth.runasp.net/logout"
+    },
+    {
+      "source": "/signin-oidc",
+      "destination": "https://playon-auth.runasp.net/signin-oidc"
+    },
+    {
+      "source": "/:path*",
+      "destination": "/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/api/:path*",
+      "headers": [
+        {
+          "key": "x-vercel-enable-rewrite-caching",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "source": "/user_profile/:path*",
+      "headers": [
+        {
+          "key": "x-vercel-enable-rewrite-caching",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "source": "/login",
+      "headers": [
+        {
+          "key": "x-vercel-enable-rewrite-caching",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "source": "/logout",
+      "headers": [
+        {
+          "key": "x-vercel-enable-rewrite-caching",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "source": "/signin-oidc",
+      "headers": [
+        {
+          "key": "x-vercel-enable-rewrite-caching",
+          "value": "0"
+        }
+      ]
     }
   ]
 }
