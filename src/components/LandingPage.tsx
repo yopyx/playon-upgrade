@@ -29,7 +29,7 @@ const LandingPage = () => {
             window.open(
               import.meta.env.VITE_ENVIRONMENT == "development"
                 ? "http://localhost:7117/login"
-                : "https://playon-auth.runasp.net/login",
+                : "https://play0n.vercel.app/login",
               "_self",
             );
           }}

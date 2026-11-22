@@ -1,8 +1,8 @@
 const getUserInfoAsync = async () => {
-  const url =
-    import.meta.env.VITE_ENVIRONMENT == "development"
-      ? `/user_profile/userinfo`
-      : `https://playon-auth.runasp.net/user_profile/userinfo`;
+  const url = `/user_profile/userinfo`;
+  // import.meta.env.VITE_ENVIRONMENT == "development"
+  //   ? `/user_profile/userinfo`
+  //   : `https://playon-auth.runasp.net/user_profile/userinfo`;
   const response = await fetch(url, {
     credentials: "include",
   });

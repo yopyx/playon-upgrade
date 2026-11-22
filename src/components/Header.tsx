@@ -256,7 +256,7 @@ const Header = ({ lightTheme }: HeaderProps) => {
               window.open(
                 import.meta.env.VITE_ENVIRONMENT == "development"
                   ? "http://localhost:7117/logout"
-                  : "https://playon-auth.runasp.net/logout",
+                  : "https://play0n.vercel.app/logout",
                 "_self",
               );
             }}
