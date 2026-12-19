@@ -90,7 +90,7 @@ const SuggestionsButtons = ({
     if (categoriesScrollRef.current && translatedByValue) {
       categoriesScrollRef.current.scrollLeft = translatedByValue;
     }
-  }, []);
+  }, [pathname, tagstransverseValue]);
   useEffect(() => {
     if (
       pathname !== "/" &&
