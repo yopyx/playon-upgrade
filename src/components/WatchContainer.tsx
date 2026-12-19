@@ -37,9 +37,8 @@ const WatchContainer = () => {
     return () => {
       dispatch(addSelectedCategory("All"));
       dispatch(openCloseSidebar(["watchPage", true]));
-      setExpandView(false);
     };
-  }, []);
+  }, [dispatch]);
   useEffect(() => {
     if (videoQuery.data?.status === 401) {
       navigate("/signin");
