@@ -80,5 +80,10 @@
         }
       ]
     }
-  ]
+  ],
+  "git": {
+    "deploymentEnabled": {
+      "test/playon-frontend-interactions": false
+    }
+  }
 }

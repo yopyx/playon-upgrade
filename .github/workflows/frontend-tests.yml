@@ -1,0 +1,51 @@
+name: PlayOn Frontend Tests
+
+on:
+  push:
+    branches:
+      - "test/playon-frontend-interactions"
+    paths:
+      - "src/**"
+      - "tests/**"
+      - "package.json"
+      - "package-lock.json"
+      - "vite.config.ts"
+      - "vercel.json"
+      - ".github/workflows/frontend-tests.yml"
+  pull_request:
+    branches:
+      - master
+    paths:
+      - "src/**"
+      - "tests/**"
+      - "package.json"
+      - "package-lock.json"
+      - "vite.config.ts"
+
+permissions:
+  contents: read
+
+jobs:
+  frontend-tests:
+    name: React component and interaction tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.18.0
+          cache: npm
+      - run: npm install --no-audit --no-fund
+      - run: npm test
+      - name: Export lockfile for a normal repository commit
+        run: |
+          python - <<'PY'
+          import base64
+          from pathlib import Path
+
+          encoded = base64.b64encode(Path("package-lock.json").read_bytes()).decode("ascii")
+          print("LOCKFILE_EXPORT_BEGIN")
+          for index in range(0, len(encoded), 4000):
+              print(f"LOCKFILE_CHUNK:{index // 4000:04d}:{encoded[index:index + 4000]}")
+          print("LOCKFILE_EXPORT_END")
+          PY
